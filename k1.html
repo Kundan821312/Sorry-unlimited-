@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Made by kundan</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+/* Sorry box style */
+.sorry {
+  position: absolute;
+  padding: 10px 15px;
+  background: white;
+  color: #ff4d6d;
+  font-size: 18px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  animation: floatUp 4s linear forwards;
+}
+
+/* Animation */
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+}
+
+/* Button */
+button {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e63950;
+}
+</style>
+
+</head>
+
+<body>
+<center>
+<button onclick="start()">Click Me </button></center>
+
+<script>
+function start() {
+  setInterval(() => {
+    let s = document.createElement("div");
+    s.className = "sorry";
+    s.innerHTML = "Sorry ";
+
+    s.style.left = Math.random() * window.innerWidth + "px";
+    s.style.top = Math.random() * window.innerHeight + "px";
+
+    document.body.appendChild(s);
+
+    setTimeout(() => {
+      s.remove();
+    }, 4000);
+
+  }, 200);
+}
+</script>
+
+</body>
+</html>
